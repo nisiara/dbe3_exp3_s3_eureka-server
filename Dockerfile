@@ -1,6 +1,9 @@
 # Dockerfile para Eureka Server
 # Etapa 1: Build
-FROM maven:3.9.6-openjdk-21-slim AS build
+FROM openjdk:21-jdk-slim AS build
+
+# Instalar Maven
+RUN apt-get update && apt-get install -y maven && rm -rf /var/lib/apt/lists/*
 
 # Establecer directorio de trabajo
 WORKDIR /app
@@ -22,6 +25,9 @@ RUN mvn clean package -DskipTests
 
 # Etapa 2: Runtime
 FROM openjdk:21-jdk-slim
+
+# Instalar herramientas necesarias para health check
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
 
 # Metadatos
 LABEL maintainer="bancoxyz"
